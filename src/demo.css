@@ -94,4 +94,28 @@ section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 pre { margin: 2rem 0 0; padding: 1.5rem; overflow-x: auto; border-radius: 20px; background: var(--night); color: #e2e8f0; font: 0.9rem/1.7 ui-monospace, "Cascadia Code", Consolas, monospace; }
 footer { padding: 3rem 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; color: #8fa3c2; font-size: 0.9rem; }
 
+/* smoke */
+.smoke { position: relative; overflow: hidden; min-height: 70vh; display: flex; align-items: center; }
+.smoke .wrap { width: 100%; }
+.swatch { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.5rem 1rem 0.5rem 0.55rem; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; background: rgba(255, 255, 255, 0.05); color: inherit; font: 600 0.9rem inherit; cursor: pointer; }
+.swatch i { width: 22px; height: 22px; border-radius: 50%; }
+.swatch[aria-pressed="true"] { border-color: #fff; background: rgba(255, 255, 255, 0.14); }
+.swatch:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 3px; }
+
+/* loading */
+.grid.five { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.grid + .grid { margin-top: 1.25rem; }
+.sky { color: #7dd3fc; }
+.ink { color: #1d4ed8; }
+.skeleton-card { display: grid; grid-template-columns: 48px 1fr; gap: 0.9rem; align-items: center; width: 100%; max-width: 260px; }
+.skeleton-card > div { display: grid; gap: 0.5rem; }
+.skeleton-card > :last-child { grid-column: 1 / -1; }
+.btn.busy { display: inline-flex; align-items: center; gap: 0.6rem; background: #fff; color: #1d4ed8; }
+
+/* sign-in */
+.signin { position: relative; overflow: hidden; }
+.signin .split > :last-child { justify-self: center; }
+.note { max-width: 54ch; margin-top: 1.2rem; font-size: 0.9rem; color: #8fa3c2; }
+.glass { --lf-surface: rgba(13, 20, 38, 0.7); --lf-border: rgba(255, 255, 255, 0.16); --lf-field: rgba(255, 255, 255, 0.06); --lf-accent: #6366f1; backdrop-filter: blur(18px); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8); }
+
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }

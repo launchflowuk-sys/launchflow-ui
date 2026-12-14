@@ -1,15 +1,29 @@
-import { CSSProperties, ReactNode } from "react";
+import { CSSProperties, ReactNode, useState } from "react";
 import {
   Aurora, BorderBeam, CountUp, Cursor, DepthCard, GlowCard, GradientText, Grain, Magnetic, Marquee,
   Parallax, ScrollProgress, ScrollReveal, ScrollTextFill, ShinyText, SmoothScroll, Spotlight,
-  TextHighlight, TextReveal, TextScramble, Typewriter, ripple,
+  SignInFlow, Skeleton, SmokeTrail, Spinner, SuccessCheck, TextHighlight, TextReveal, TextScramble,
+  Typewriter, ripple,
 } from "./components";
 
 const NAMES = [
   "TextReveal", "TextScramble", "ShinyText", "GradientText", "Typewriter", "TextHighlight", "ScrollTextFill",
   "CountUp", "Cursor", "Magnetic", "GlowCard", "DepthCard", "Spotlight", "BorderBeam", "SmoothScroll",
-  "ScrollReveal", "ScrollProgress", "Parallax", "Marquee", "Aurora", "Grain", "ripple",
+  "ScrollReveal", "ScrollProgress", "Parallax", "Marquee", "Aurora", "Grain", "ripple", "SmokeTrail",
+  "Spinner", "Skeleton", "SuccessCheck", "OtpInput", "SignInFlow",
 ];
+
+const PALETTES = {
+  Ocean: ["#3b82f6", "#22d3ee", "#a78bfa"],
+  Sunset: ["#f97316", "#f43f5e", "#facc15"],
+  Forest: ["#22c55e", "#14b8a6", "#a3e635"],
+  Candy: ["#f472b6", "#a78bfa", "#38bdf8"],
+};
+type Palette = keyof typeof PALETTES;
+
+const SPINNERS = ["ring", "dots", "bars", "orbit", "pulse"] as const;
+
+const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
 const STEPS = [
   { title: "Copy the folder", body: "Drop src/components into any React project. There is nothing to install." },
@@ -36,6 +50,7 @@ function Stage({ name, note, tone = "light", delay = 0, children }: StageProps) 
 }
 
 export function App() {
+  const [palette, setPalette] = useState<Palette>("Ocean");
   return (
     <>
       <Cursor />
@@ -44,6 +59,7 @@ export function App() {
 
       <Spotlight as="header" className="hero dark">
         <Aurora />
+        <SmokeTrail />
         <Grain />
         <div className="hero-grid wrap">
           <div className="hero-copy">
@@ -113,6 +129,23 @@ export function App() {
         <div className="wrap">
           <p className="eyebrow">ScrollTextFill</p>
           <ScrollTextFill className="fill" text="Good motion is not decoration. It tells people where to look, what just changed, and what to do next. Scroll, and this sentence fills in one word at a time." />
+        </div>
+      </section>
+
+      <section className="dark smoke">
+        <SmokeTrail colors={PALETTES[palette]} size={150} />
+        <div className="wrap">
+          <p className="eyebrow">SmokeTrail</p>
+          <h2>Move your cursor through here.</h2>
+          <p className="lede">Coloured smoke follows the pointer, drifts and fades. Pick the colours:</p>
+          <div className="chips">
+            {(Object.keys(PALETTES) as Palette[]).map((name) => (
+              <button key={name} className="swatch" aria-pressed={palette === name} onClick={() => setPalette(name)} onPointerDown={ripple}>
+                <i style={{ background: `linear-gradient(135deg, ${PALETTES[name].join(",")})` }} />
+                {name}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -186,6 +219,49 @@ export function App() {
             <Parallax speed={0.3}><div className="layer c" /></Parallax>
             <Parallax speed={-0.25}><div className="layer d" /></Parallax>
           </div>
+        </div>
+      </section>
+
+      <section className="tint">
+        <div className="wrap">
+          <p className="eyebrow">Loading</p>
+          <TextReveal as="h2" text="Waiting, made pleasant." />
+          <div className="grid five">
+            {SPINNERS.map((variant, i) => (
+              <Stage key={variant} name={`Spinner: ${variant}`} note="Pure CSS, any size or colour." tone={i % 2 ? "light" : "dark"} delay={i * 0.06}>
+                <span className={i % 2 ? "ink" : "sky"}><Spinner variant={variant} size={48} /></span>
+              </Stage>
+            ))}
+          </div>
+          <div className="grid">
+            <Stage name="Skeleton" note="A shimmering placeholder while content loads.">
+              <div className="skeleton-card">
+                <Skeleton width={48} height={48} radius="50%" />
+                <div><Skeleton width="70%" /><Skeleton width="45%" height={12} /></div>
+                <Skeleton height={64} radius={12} />
+              </div>
+            </Stage>
+            <Stage name="SuccessCheck" note="A tick that draws itself." tone="dark" delay={0.08}>
+              <SuccessCheck size={84} />
+            </Stage>
+            <Stage name="Spinner in a button" note="Drop one inside any button." tone="blue" delay={0.16}>
+              <button className="btn busy" disabled><Spinner size={18} /> Saving</button>
+            </Stage>
+          </div>
+        </div>
+      </section>
+
+      <section className="dark signin">
+        <Aurora colors={["#7c3aed", "#2563eb", "#db2777"]} />
+        <Grain />
+        <div className="wrap split">
+          <div>
+            <p className="eyebrow">SignInFlow</p>
+            <TextReveal as="h2" text="A sign-in people enjoy." />
+            <p className="lede">Email, a six-digit code, then a drawn tick. The code boxes advance on their own and accept a pasted code. You supply two functions: send the code, check the code.</p>
+            <p className="note">Demo only: nothing is sent or stored. Any six digits work, except 000000, which shows the error state.</p>
+          </div>
+          <SignInFlow className="glass" onEmail={() => wait(1200)} onVerify={async (code) => { await wait(1200); return code !== "000000"; }} />
         </div>
       </section>
 

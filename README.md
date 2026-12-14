@@ -1,6 +1,6 @@
 # LaunchFlow UI
 
-Twenty-two motion components for React. No runtime dependencies, one stylesheet, typed props.
+Twenty-eight motion components for React. No runtime dependencies, one stylesheet, typed props.
 
 Live demo: https://ui.launchflow.co.uk
 
@@ -27,6 +27,12 @@ Live demo: https://ui.launchflow.co.uk
 | `Aurora` | Slow drifting colour clouds for a background (pure CSS) |
 | `Grain` | Film-grain overlay (pure CSS) |
 | `ripple` | Click ripple: `<button onPointerDown={ripple}>` |
+| `SmokeTrail` | Coloured smoke that trails the pointer across a section |
+| `Spinner` | Five loaders in one: ring, dots, bars, orbit, pulse (pure CSS) |
+| `Skeleton` | Shimmering placeholder while content loads |
+| `SuccessCheck` | A tick that draws itself |
+| `OtpInput` | One-time-code boxes with auto-advance and paste |
+| `SignInFlow` | Email, code, success: a passwordless sign-in in three animated steps |
 | `Marquee` | Endless ticker with faded edges (pure CSS) |
 
 ## Use

@@ -21,4 +21,8 @@ export { Parallax } from "./Parallax";
 export { Marquee } from "./Marquee";
 export { Aurora } from "./Aurora";
 export { Grain } from "./Grain";
+export { SmokeTrail } from "./SmokeTrail";
+export { Spinner, Skeleton, SuccessCheck } from "./Loaders";
+export { OtpInput } from "./OtpInput";
+export { SignInFlow } from "./SignInFlow";
 export { ripple } from "./lib";
