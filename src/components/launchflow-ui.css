@@ -63,7 +63,7 @@
   border: 1.5px solid #fff;
   border-radius: 50%;
   color: #000;
-  font: 600 6px/1 system-ui, sans-serif;
+  font: 700 6.5px/1 system-ui, sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
@@ -133,9 +133,117 @@
 .lf-marquee[data-pause="true"]:hover .lf-marquee-track { animation-play-state: paused; }
 @keyframes lf-marquee { to { transform: translateX(calc(-100% - var(--lf-gap, 3rem))); } }
 
+/* GradientText */
+.lf-gradient {
+  color: transparent;
+  background: linear-gradient(90deg, var(--lf-colors)) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: lf-gradient var(--lf-speed, 6s) linear infinite;
+}
+@keyframes lf-gradient { to { background-position: -200% 0; } }
+
+/* Typewriter */
+.lf-caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 1em;
+  margin-left: 0.06em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: lf-blink 1s steps(1) infinite;
+}
+@keyframes lf-blink { 50% { opacity: 0; } }
+
+/* TextHighlight */
+.lf-mark {
+  background: linear-gradient(var(--lf-mark), var(--lf-mark)) 0 88% / 0% 0.42em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+.lf-mark[data-in="true"] { background-size: 100% 0.42em; }
+
+/* ScrollTextFill */
+.lf-fill > span { opacity: clamp(0.18, calc(var(--lf-p, 0) * (var(--lf-n) + 1) - var(--lf-i)), 1); }
+
+/* DepthCard */
+.lf-depth { transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.lf-depth > * { transform: translateZ(var(--lf-z, 0px)); }
+
+/* Spotlight */
+.lf-spot { position: relative; }
+.lf-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px circle at var(--lf-mx, 50%) var(--lf-my, 30%), var(--lf-spot, rgba(96, 165, 250, 0.18)), transparent 65%);
+  pointer-events: none;
+}
+
+/* BorderBeam */
+@property --lf-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.lf-beam { position: relative; border-radius: var(--lf-radius, 20px); }
+.lf-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--lf-a), transparent 0 70%, var(--lf-beam) 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: lf-spin var(--lf-speed, 4s) linear infinite;
+  pointer-events: none;
+}
+@keyframes lf-spin { to { --lf-a: 360deg; } }
+
+/* Aurora */
+.lf-aurora { position: absolute; inset: 0; overflow: hidden; filter: blur(90px); opacity: 0.55; pointer-events: none; }
+.lf-aurora i {
+  position: absolute;
+  top: calc(5% + var(--lf-i) * 14%);
+  left: calc(var(--lf-i) * 30%);
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation: lf-drift 20s ease-in-out infinite alternate;
+  animation-delay: calc(var(--lf-i) * -7s);
+}
+@keyframes lf-drift {
+  33% { transform: translate3d(18%, -12%, 0) scale(1.25); }
+  66% { transform: translate3d(-12%, 14%, 0) scale(0.9); }
+  100% { transform: translate3d(8%, 6%, 0) scale(1.1); }
+}
+
+/* Grain */
+.lf-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ripple */
+.lf-ripple-host { position: relative; overflow: hidden; }
+.lf-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.28;
+  transform: scale(0);
+  animation: lf-ripple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes lf-ripple { to { transform: scale(1); opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   .lf-unit, .lf-sreveal { opacity: 1; transform: none; filter: none; transition: none; }
   .lf-shiny, .lf-marquee-track { animation: none; }
   .lf-shiny { background-position: 0 0; }
-  .lf-magnetic-in, .lf-glow { transition: none; }
+  .lf-magnetic-in, .lf-glow, .lf-depth { transition: none; }
+  .lf-gradient, .lf-caret, .lf-beam::before, .lf-aurora i { animation: none; }
+  .lf-mark { background-size: 100% 0.42em; transition: none; }
 }

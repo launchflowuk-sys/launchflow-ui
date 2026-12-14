@@ -1,12 +1,18 @@
 # LaunchFlow UI
 
-Twelve motion components for React. No runtime dependencies, one stylesheet, typed props.
+Twenty-two motion components for React. No runtime dependencies, one stylesheet, typed props.
+
+Live demo: https://ui.launchflow.co.uk
 
 | Component | What it does |
 |---|---|
 | `TextReveal` | Words or letters rise out of a blur, one after another |
 | `TextScramble` | Text decodes from random glyphs; runs again on hover |
 | `ShinyText` | A band of light sweeps across the text (pure CSS) |
+| `GradientText` | Text filled with a gradient that flows sideways (pure CSS) |
+| `Typewriter` | Types, pauses, deletes and moves to the next word |
+| `TextHighlight` | A marker stroke draws itself under the text |
+| `ScrollTextFill` | Faint text fills in word by word as you scroll |
 | `CountUp` | Counts to a number when scrolled into view |
 | `Cursor` | Dot plus trailing ring that grows over links and buttons |
 | `Magnetic` | Pulls its child towards the pointer |
@@ -15,6 +21,12 @@ Twelve motion components for React. No runtime dependencies, one stylesheet, typ
 | `ScrollProgress` | Reading-progress bar across the top |
 | `Parallax` | Moves children at a different speed from the page |
 | `GlowCard` | Card with a pointer-following light and 3D tilt |
+| `DepthCard` | Real 3D tilt; children sit at their own depth via `--lf-z` |
+| `Spotlight` | A section whose background is lit by the pointer |
+| `BorderBeam` | A light that runs round a border (pure CSS) |
+| `Aurora` | Slow drifting colour clouds for a background (pure CSS) |
+| `Grain` | Film-grain overlay (pure CSS) |
+| `ripple` | Click ripple: `<button onPointerDown={ripple}>` |
 | `Marquee` | Endless ticker with faded edges (pure CSS) |
 
 ## Use
@@ -32,7 +44,7 @@ import { Cursor, SmoothScroll, TextReveal, Magnetic } from "./components";
 
 `data-cursor="View"` on any element shows that word inside the cursor ring.
 
-Theme with CSS variables: `--lf-glow`, `--lf-border`, `--lf-radius`, `--lf-surface`, `--lf-gap`.
+Theme with CSS variables: `--lf-glow`, `--lf-spot`, `--lf-border`, `--lf-radius`, `--lf-surface`, `--lf-gap`.
 
 ## Built in
 
